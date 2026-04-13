@@ -1,0 +1,643 @@
+/* 皖校通 - 全局主题样式 */
+/* 含：字体系统、排版层级、渐变文字、动画效果 */
+
+/* ============ CSS变量 ============ */
+:root {
+  --hui-primary: #5B7B7A;
+  --hui-primary-light: #7BA3A2;
+  --hui-primary-dark: #3D5A59;
+  --hui-primary-bg: rgba(91, 123, 122, 0.08);
+  --hui-gray-dark: #3D3229;
+  --hui-gray-mid: #7A6F62;
+  --hui-gray-light: #9B8E7E;
+  --hui-gray-bg: #E8E0D4;
+  --hui-brick-red: #B85C38;
+  --hui-brick-red-light: #D4764E;
+  --hui-brick-red-bg: rgba(184, 92, 56, 0.08);
+  --hui-wood-gold: #C89B3C;
+  --hui-wood-gold-light: #D4B060;
+  --hui-wood-gold-bg: rgba(200, 155, 60, 0.08);
+  --hui-bg: #F7F3EE;
+  --hui-bg-warm: #F0EAE0;
+  --hui-card-bg: #FFFFFF;
+  --hui-card-bg-warm: #FDF9F5;
+  --hui-text-primary: #3D3229;
+  --hui-text-secondary: #7A6F62;
+  --hui-text-tertiary: #9B8E7E;
+  --hui-text-inverse: #FFFFFF;
+  --hui-border: #E8E0D4;
+  --hui-separator: #F0EAE0;
+  --hui-success: #5B7B7A;
+  --hui-warning: #C89B3C;
+  --hui-danger: #B85C38;
+  --hui-info: #6B8FA0;
+  --hui-lattice-border: #D4C8B8;
+  --hui-lattice-bg: rgba(91, 123, 122, 0.04);
+  --hui-gradient-start: #3D5A59;
+  --hui-gradient-end: #5B7B7A;
+
+  /* 字体系统 */
+  --hui-font-display: 'Noto Serif SC', 'STSong', 'SimSun', Georgia, serif;
+  --hui-font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+  --hui-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* 字号层级 */
+  --hui-text-hero: 28px;
+  --hui-text-h1: 22px;
+  --hui-text-h2: 18px;
+  --hui-text-h3: 16px;
+  --hui-text-body: 14px;
+  --hui-text-small: 13px;
+  --hui-text-caption: 12px;
+  --hui-text-micro: 11px;
+
+  /* 字重 */
+  --hui-weight-bold: 700;
+  --hui-weight-semibold: 600;
+  --hui-weight-medium: 500;
+  --hui-weight-regular: 400;
+  --hui-weight-light: 300;
+
+  /* 行高 */
+  --hui-leading-tight: 1.25;
+  --hui-leading-normal: 1.5;
+  --hui-leading-relaxed: 1.75;
+
+  /* 字间距 */
+  --hui-tracking-tight: -0.02em;
+  --hui-tracking-normal: 0;
+  --hui-tracking-wide: 0.02em;
+  --hui-tracking-wider: 0.05em;
+  --hui-tracking-display: 0.08em;
+}
+
+/* ============ 全局重置 ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: var(--hui-font-body);
+  background-color: var(--hui-bg);
+  color: var(--hui-text-primary);
+  font-size: var(--hui-text-body);
+  line-height: var(--hui-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  max-width: 750px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ============ 排版层级系统 ============ */
+
+/* Hero级标题 - 首页大标题 */
+.hui-text-hero {
+  font-family: var(--hui-font-display);
+  font-size: var(--hui-text-hero);
+  font-weight: var(--hui-weight-bold);
+  line-height: var(--hui-leading-tight);
+  letter-spacing: var(--hui-tracking-wide);
+}
+
+/* 一级标题 */
+.hui-text-h1 {
+  font-family: var(--hui-font-display);
+  font-size: var(--hui-text-h1);
+  font-weight: var(--hui-weight-bold);
+  line-height: var(--hui-leading-tight);
+  letter-spacing: var(--hui-tracking-wide);
+}
+
+/* 二级标题 - 卡片标题 */
+.hui-text-h2 {
+  font-size: var(--hui-text-h2);
+  font-weight: var(--hui-weight-semibold);
+  line-height: var(--hui-leading-tight);
+  letter-spacing: var(--hui-tracking-normal);
+}
+
+/* 三级标题 - 列表标题 */
+.hui-text-h3 {
+  font-size: var(--hui-text-h3);
+  font-weight: var(--hui-weight-medium);
+  line-height: var(--hui-leading-normal);
+  letter-spacing: var(--hui-tracking-normal);
+}
+
+/* 正文 */
+.hui-text-body {
+  font-size: var(--hui-text-body);
+  font-weight: var(--hui-weight-regular);
+  line-height: var(--hui-leading-normal);
+  letter-spacing: var(--hui-tracking-normal);
+}
+
+/* 辅助文字 */
+.hui-text-secondary {
+  font-size: var(--hui-text-small);
+  color: var(--hui-text-secondary);
+  line-height: var(--hui-leading-normal);
+}
+
+/* 说明文字 */
+.hui-text-caption {
+  font-size: var(--hui-text-caption);
+  color: var(--hui-text-tertiary);
+  line-height: var(--hui-leading-normal);
+  letter-spacing: var(--hui-tracking-wide);
+}
+
+/* ============ 渐变文字效果 ============ */
+
+/* 马头墙青渐变文字 */
+.hui-text-gradient-primary {
+  background: linear-gradient(135deg, var(--hui-gradient-start), var(--hui-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 砖红渐变文字 */
+.hui-text-gradient-brick {
+  background: linear-gradient(135deg, var(--hui-brick-red), var(--hui-brick-red-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 原木金渐变文字 */
+.hui-text-gradient-gold {
+  background: linear-gradient(135deg, var(--hui-wood-gold), var(--hui-wood-gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 三色渐变文字（徽派主题） */
+.hui-text-gradient-brand {
+  background: linear-gradient(135deg, var(--hui-primary-dark), var(--hui-primary), var(--hui-wood-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============ 文字动画效果 ============ */
+
+/* 淡入上浮 */
+@keyframes hui-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 淡入缩放 */
+@keyframes hui-fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 文字光泽扫过 */
+@keyframes hui-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* 脉冲呼吸 */
+@keyframes hui-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* 数字滚动 */
+@keyframes hui-count-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 文字入场动画类 */
+.hui-anim-fade-up {
+  animation: hui-fade-up 0.5s ease-out both;
+}
+.hui-anim-fade-up-1 { animation-delay: 0.05s; }
+.hui-anim-fade-up-2 { animation-delay: 0.1s; }
+.hui-anim-fade-up-3 { animation-delay: 0.15s; }
+.hui-anim-fade-up-4 { animation-delay: 0.2s; }
+.hui-anim-fade-up-5 { animation-delay: 0.25s; }
+
+.hui-anim-fade-scale {
+  animation: hui-fade-scale 0.4s ease-out both;
+}
+
+/* 光泽文字效果 */
+.hui-text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--hui-text-primary) 0%,
+    var(--hui-wood-gold) 50%,
+    var(--hui-text-primary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: hui-shimmer 3s linear infinite;
+}
+
+/* 数字强调样式 */
+.hui-num-emphasis {
+  font-family: var(--hui-font-mono);
+  font-weight: var(--hui-weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--hui-tracking-tight);
+}
+
+/* ============ 徽派渐变头部 ============ */
+.hui-gradient-header {
+  background: linear-gradient(135deg, var(--hui-gradient-start), var(--hui-gradient-end));
+  color: var(--hui-text-inverse);
+  padding: 16px;
+}
+
+/* 渐变头部内的标题文字优化 */
+.hui-gradient-header :deep(.van-nav-bar__title) {
+  font-family: var(--hui-font-display);
+  font-size: var(--hui-text-h3);
+  font-weight: var(--hui-weight-semibold);
+  letter-spacing: var(--hui-tracking-wide);
+  color: var(--hui-text-inverse);
+}
+
+/* ============ 花窗边框卡片 ============ */
+.hui-lattice-card {
+  background: var(--hui-card-bg);
+  border: 1px solid var(--hui-lattice-border);
+  border-radius: 12px;
+  padding: 12px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hui-lattice-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--hui-primary), var(--hui-primary-light));
+  border-radius: 12px 12px 0 0;
+}
+
+.hui-lattice-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(61, 50, 41, 0.1);
+}
+
+/* ============ 通用卡片样式 ============ */
+.hui-card {
+  background: var(--hui-card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 16px 12px;
+  box-shadow: 0 2px 8px rgba(61, 50, 41, 0.06);
+  animation: hui-fade-up 0.4s ease-out both;
+}
+
+/* 卡片标题统一样式 */
+.hui-card-title {
+  font-family: var(--hui-font-display);
+  font-size: var(--hui-text-h2);
+  font-weight: var(--hui-weight-semibold);
+  color: var(--hui-text-primary);
+  letter-spacing: var(--hui-tracking-wide);
+  margin-bottom: 12px;
+}
+
+/* 卡片副标题 */
+.hui-card-subtitle {
+  font-size: var(--hui-text-small);
+  color: var(--hui-text-tertiary);
+  letter-spacing: var(--hui-tracking-wide);
+  margin-top: -8px;
+  margin-bottom: 12px;
+}
+
+/* ============ 徽派标签 ============ */
+.hui-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: var(--hui-text-micro);
+  font-weight: var(--hui-weight-medium);
+  letter-spacing: var(--hui-tracking-wide);
+  border: 1px solid;
+}
+
+.hui-tag--primary {
+  color: var(--hui-primary);
+  background: var(--hui-primary-bg);
+  border-color: var(--hui-primary-light);
+}
+
+.hui-tag--brick {
+  color: var(--hui-brick-red);
+  background: var(--hui-brick-red-bg);
+  border-color: var(--hui-brick-red-light);
+}
+
+.hui-tag--gold {
+  color: var(--hui-wood-gold);
+  background: var(--hui-wood-gold-bg);
+  border-color: var(--hui-wood-gold-light);
+}
+
+/* ============ 页面内容区域 ============ */
+.page-content {
+  padding-bottom: 60px;
+  min-height: calc(100vh - 60px);
+}
+
+.sub-page-content {
+  min-height: 100vh;
+  background: var(--hui-bg);
+}
+
+/* ============ 通用分隔线 ============ */
+.hui-divider {
+  height: 8px;
+  background: var(--hui-bg);
+}
+
+/* ============ 横向滚动容器 ============ */
+.hui-scroll-x {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.hui-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============ 浮动按钮 ============ */
+.hui-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--hui-gradient-start), var(--hui-gradient-end));
+  color: var(--hui-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(91, 123, 122, 0.3);
+  cursor: pointer;
+  z-index: 100;
+  border: none;
+  font-size: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hui-fab:active {
+  transform: scale(0.92);
+  box-shadow: 0 2px 8px rgba(91, 123, 122, 0.2);
+}
+
+/* ============ Vant主题覆盖 ============ */
+:root:root {
+  --van-primary-color: #5B7B7A;
+  --van-tabbar-item-active-color: #5B7B7A;
+  --van-tabbar-height: 56px;
+  --van-nav-bar-background: transparent;
+  --van-nav-bar-icon-color: #3D3229;
+  --van-nav-bar-text-color: #3D3229;
+  --van-nav-bar-title-text-color: #3D3229;
+  --van-tab-active-text-color: #5B7B7A;
+  --van-tab-text-color: #7A6F62;
+  --van-tabs-bottom-bar-color: #5B7B7A;
+  --van-button-primary-background: #5B7B7A;
+  --van-button-primary-border-color: #5B7B7A;
+  --van-switch-on-background-color: #5B7B7A;
+  --van-checkbox-checked-icon-color: #5B7B7A;
+  --van-radio-checked-icon-color: #5B7B7A;
+  --van-field-input-text-color: #3D3229;
+  --van-cell-text-color: #3D3229;
+  --van-loading-spinner-color: #5B7B7A;
+  --van-tab-font-size: 13px;
+  --van-tabbar-item-font-size: 11px;
+  --van-tabbar-item-active-color: #5B7B7A;
+  --van-tabbar-item-icon-size: 20px;
+}
+
+/* TabBar文字优化 */
+.van-tabbar-item__text {
+  font-weight: var(--hui-weight-medium);
+  letter-spacing: var(--hui-tracking-wide);
+}
+
+.van-tabbar-item--active .van-tabbar-item__text {
+  font-weight: var(--hui-weight-semibold);
+}
+
+/* NavBar标题优化 */
+.van-nav-bar__title {
+  font-family: var(--hui-font-display);
+  font-weight: var(--hui-weight-semibold);
+  letter-spacing: var(--hui-tracking-wide);
+}
+
+/* 按钮文字优化 */
+.van-button__text {
+  font-weight: var(--hui-weight-medium);
+  letter-spacing: var(--hui-tracking-wide);
+}
+
+/* 修复按钮间空白：消除inline-block换行空白字符 */
+.van-button {
+  margin: 0;
+}
+/* flex容器内按钮间距统一由gap控制 */
+.van-button + .van-button {
+  margin-left: 0;
+}
+
+/* Cell文字优化 */
+.van-cell__title {
+  font-weight: var(--hui-weight-medium);
+}
+
+.van-cell__value {
+  color: var(--hui-text-secondary);
+  font-size: var(--hui-text-small);
+}
+
+/* ============ 空状态样式 ============ */
+.hui-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--hui-text-tertiary);
+}
+
+.hui-empty__icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  color: var(--hui-gray-bg);
+}
+
+/* ============ 动画关键帧 ============ */
+
+/* 骨架屏动画 */
+@keyframes hui-skeleton-blink {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.hui-skeleton {
+  animation: hui-skeleton-blink 1.2s ease-in-out infinite;
+  background: var(--hui-gray-bg);
+  border-radius: 8px;
+}
+
+/* 打字机效果 */
+@keyframes hui-typewriter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hui-typewriter {
+  animation: hui-typewriter 0.1s ease-in-out;
+}
+
+/* ============ 区块标题装饰 ============ */
+
+/* 区块标题 - 带左侧色点 */
+.hui-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--hui-text-h3);
+  font-weight: var(--hui-weight-semibold);
+  color: var(--hui-text-primary);
+  letter-spacing: var(--hui-tracking-wide);
+}
+
+.hui-section-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* 区块右侧"更多"链接 */
+.hui-section-more {
+  font-size: var(--hui-text-caption);
+  color: var(--hui-text-tertiary);
+  letter-spacing: var(--hui-tracking-wide);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.hui-section-more:hover {
+  color: var(--hui-primary);
+}
+
+/* ============ 统计数字样式 ============ */
+.hui-stat-number {
+  font-family: var(--hui-font-mono);
+  font-size: var(--hui-text-h1);
+  font-weight: var(--hui-weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--hui-tracking-tight);
+  line-height: 1;
+}
+
+.hui-stat-label {
+  font-size: var(--hui-text-caption);
+  color: var(--hui-text-tertiary);
+  letter-spacing: var(--hui-tracking-wider);
+  margin-top: 4px;
+}
+
+/* ============ 列表项文字 ============ */
+.hui-list-title {
+  font-size: var(--hui-text-body);
+  font-weight: var(--hui-weight-medium);
+  color: var(--hui-text-primary);
+  line-height: var(--hui-leading-normal);
+}
+
+.hui-list-desc {
+  font-size: var(--hui-text-caption);
+  color: var(--hui-text-secondary);
+  line-height: var(--hui-leading-relaxed);
+  margin-top: 2px;
+}
+
+.hui-list-meta {
+  font-size: var(--hui-text-micro);
+  color: var(--hui-text-tertiary);
+  letter-spacing: var(--hui-tracking-wide);
+  margin-top: 4px;
+}
+
+/* ============ 进度条文字 ============ */
+.hui-progress-text {
+  font-family: var(--hui-font-mono);
+  font-size: var(--hui-text-micro);
+  font-weight: var(--hui-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ 价格文字 ============ */
+.hui-price {
+  font-family: var(--hui-font-mono);
+  font-weight: var(--hui-weight-bold);
+  color: var(--hui-brick-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.hui-price-symbol {
+  font-size: var(--hui-text-caption);
+  font-weight: var(--hui-weight-medium);
+}
+
+.hui-price-original {
+  font-size: var(--hui-text-micro);
+  color: var(--hui-text-tertiary);
+  text-decoration: line-through;
+  font-weight: var(--hui-weight-regular);
+}
