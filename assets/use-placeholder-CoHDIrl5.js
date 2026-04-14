@@ -1,0 +1,1 @@
+import{o as h,a8 as i,b9 as n,a4 as r,an as u,s as c,aM as l,aN as d,g}from"./index-CtsXXy22.js";const p=(a,o)=>{const t=c(),e=()=>{t.value=u(a).height};return h(()=>{i(e);for(let s=1;s<=3;s++)setTimeout(e,100*s)}),n(()=>i(e)),r([l,d],e),t};function f(a,o){const t=p(a);return e=>g("div",{class:o("placeholder"),style:{height:t.value?`${t.value}px`:void 0}},[e()])}export{f as u};
