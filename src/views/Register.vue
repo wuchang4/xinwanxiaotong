@@ -16,7 +16,10 @@
           <van-field v-model="form.phone" label="手机号" placeholder="请输入手机号" type="tel" maxlength="11"
             :rules="[{ pattern: /^1\d{10}$/, message: '请输入正确的手机号' }]" />
           <van-field v-model="form.studentId" label="学号" placeholder="请输入学号"
-            :rules="[{ required: true, message: '请输入学号' }]" />
+            :rules="[
+              { required: true, message: '请输入学号' },
+              { pattern: /^[a-zA-Z0-9]{5,20}$/, message: '学号为5-20位字母或数字' }
+            ]" />
           <van-field v-model="form.name" label="昵称" placeholder="请输入昵称"
             :rules="[{ required: true, message: '请输入昵称' }]" />
           <van-field v-model="form.password" label="密码" placeholder="请设置密码（6位以上）" type="password"

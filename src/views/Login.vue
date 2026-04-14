@@ -31,8 +31,15 @@
 
     <!-- 登录卡片 -->
     <div class="login__card">
+      <!-- 安全提示（如果是从其他页面重定向过来的） -->
+      <div v-if="redirectReason" class="login__security-notice" :class="{ 'warning': redirectReason.includes('过期') }">
+        <van-icon name="info-o" />
+        <span>{{ redirectReason }}</span>
+      </div>
+
       <div class="login__card-title">账号登录</div>
-      <van-form @submit="onLogin">
+      
+      <van-form @submit="onLogin" ref="formRef">
         <van-cell-group inset>
           <van-field
             v-model="phone"
@@ -41,14 +48,20 @@
             placeholder="请输入手机号"
             type="tel"
             maxlength="11"
-            :rules="[{ pattern: /^1\d{10}$/, message: '请输入正确的手机号' }]"
+            :rules="[
+              { required: true, message: '请输入手机号' },
+              { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的手机号格式' }
+            ]"
           />
           <van-field
             v-model="studentId"
             name="studentId"
             label="学号"
             placeholder="请输入学号"
-            :rules="[{ required: true, message: '请输入学号' }]"
+            :rules="[
+              { required: true, message: '请输入学号' },
+              { pattern: /^[a-zA-Z0-9]{5,20}$/, message: '学号为5-20位字母或数字' }
+            ]"
           />
         </van-cell-group>
 
@@ -67,8 +80,16 @@
         <!-- 登录按钮（斗拱造型） -->
         <div class="login__btn-wrap">
           <div class="login__dougou-cap"></div>
-          <van-button block round type="primary" native-type="submit" :disabled="!agreed" :loading="loading" class="login__dougou-btn">
-            登录
+          <van-button 
+            block 
+            round 
+            type="primary" 
+            native-type="submit" 
+            :disabled="!agreed" 
+            :loading="loading" 
+            class="login__dougou-btn"
+          >
+            {{ loading ? '登录中...' : '登录' }}
           </van-button>
         </div>
       </van-form>
@@ -81,8 +102,18 @@
       <!-- 测试账号提示 -->
       <div class="login__test-hint">
         <div class="login__test-title">测试账号</div>
-        <div class="login__test-info">手机号：13811111111 学号：2024010001</div>
-        <div class="login__test-info">管理员：13800000000 学号：admin</div>
+        <div class="login__test-item" @click="fillTestAccount('user')">
+          <strong>普通用户：</strong>13811111111 / 2024010001
+        </div>
+        <div class="login__test-item" @click="fillTestAccount('admin')">
+          <strong>管理员：</strong>13800138000 / admin
+        </div>
+      </div>
+
+      <!-- 安全提示信息 -->
+      <div class="login__security-info">
+        <van-icon name="shield-o" size="14" />
+        <span>您的信息安全由我们全程保护</span>
       </div>
     </div>
 
@@ -96,12 +127,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, onMounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import { showToast } from 'vant'
+import { showToast, showDialog } from 'vant'
 
 const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
 
 // 表单数据
@@ -110,9 +142,37 @@ const studentId = ref('')
 const rememberMe = ref(false)
 const agreed = ref(false)
 const loading = ref(false)
+const formRef = ref(null)
+
+// 计算重定向原因（用于显示提示）
+const redirectReason = computed(() => {
+  const reason = route.query.reason
+  
+  if (reason) {
+    switch(reason) {
+      case 'expired':
+        return '您的登录已过期，请重新登录'
+      case 'unauthorized':
+        return '您需要登录才能访问此功能'
+      case 'logout':
+        return '您已成功退出登录'
+      default:
+        return decodeURIComponent(reason)
+    }
+  }
+  
+  // 检查是否有重定向路径，说明用户尝试访问了受保护的页面
+  const redirectPath = localStorage.getItem('wanxiaotong_redirect_path')
+  if (redirectPath && !route.query.noHint) {
+    return '请先登录以继续访问'
+  }
+  
+  return null
+})
 
 // 页面加载时恢复记住的账号
 onMounted(() => {
+  // 恢复记住的账号
   const saved = localStorage.getItem('wanxiaotong_remember')
   if (saved) {
     try {
@@ -124,17 +184,45 @@ onMounted(() => {
       // 忽略解析错误
     }
   }
+  
+  // 清除可能存在的无效认证状态
+  authStore.refreshUser()
 })
+
+// 填充测试账号
+function fillTestAccount(type) {
+  if (type === 'user') {
+    phone.value = '13811111111'
+    studentId.value = '2024010001'
+  } else if (type === 'admin') {
+    phone.value = '13800138000'
+    studentId.value = 'admin'
+  }
+  showToast('已填充测试账号')
+}
 
 // 登录
 async function onLogin() {
+  // 验证表单
+  try {
+    await formRef.value?.validate()
+  } catch (e) {
+    showToast('请正确填写所有必填项')
+    return
+  }
+  
   if (!agreed.value) {
     showToast('请先同意用户协议')
     return
   }
+  
   loading.value = true
   try {
-    await authStore.login(phone.value, studentId.value)
+    // 调用登录API
+    const user = await authStore.login(phone.value, studentId.value)
+    
+    console.log('[Login] 登录成功:', user.name)
+    
     // 记住我功能
     if (rememberMe.value) {
       localStorage.setItem('wanxiaotong_remember', JSON.stringify({
@@ -144,10 +232,44 @@ async function onLogin() {
     } else {
       localStorage.removeItem('wanxiaotong_remember')
     }
-    showToast('登录成功')
-    router.replace('/')
+    
+    showToast({
+      type: 'success',
+      message: `欢迎回来，${user.name}！`,
+      duration: 1500
+    })
+    
+    // 短暂延迟后跳转，让用户看到成功提示
+    setTimeout(() => {
+      // 检查是否有重定向路径
+      const redirectPath = localStorage.getItem('wanxiaotong_redirect_path')
+      if (redirectPath) {
+        console.log('[Login] 跳转到原目标:', redirectPath)
+        localStorage.removeItem('wanxiaotong_redirect_path')
+        router.replace(redirectPath)
+      } else {
+        router.replace('/')
+      }
+    }, 500)
+    
   } catch (error) {
-    showToast(error.message || '登录失败')
+    console.error('[Login] 登录失败:', error)
+    
+    // 根据错误类型显示不同提示
+    let errorMessage = '登录失败'
+    if (error.message.includes('不存在')) {
+      errorMessage = '账号或学号不正确'
+    } else if (error.message.includes('密码') || error.message.includes('验证')) {
+      errorMessage = '身份验证失败，请检查学号是否正确'
+    } else if (error.message.includes('网络') || error.message.includes('timeout')) {
+      errorMessage = '网络连接失败，请检查网络后重试'
+    } else if (error.message.includes('频繁')) {
+      errorMessage = '操作过于频繁，请稍后再试'
+    } else {
+      errorMessage = error.message || '登录失败，请检查手机号和学号是否正确'
+    }
+    
+    showToast(errorMessage)
   } finally {
     loading.value = false
   }
@@ -158,6 +280,12 @@ async function onLogin() {
 .login__hero {
   position: relative;
   overflow: hidden;
+  height: 220px;
+}
+@media (min-width: 768px) {
+  .login__hero {
+    height: 280px;
+  }
 }
 .login__hero-video {
   position: absolute;
@@ -165,6 +293,7 @@ async function onLogin() {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  z-index: 0;
 }
 .login__hero-overlay {
   position: absolute;
@@ -261,9 +390,15 @@ async function onLogin() {
 }
 .login__hero-content {
   position: relative;
-  padding: 60px 24px 40px;
+  z-index: 1;
+  padding: 40px 24px 30px;
   text-align: center;
   color: #fff;
+}
+@media (min-width: 768px) {
+  .login__hero-content {
+    padding: 50px 24px 35px;
+  }
 }
 .login__logo {
   margin-bottom: 12px;
@@ -311,6 +446,26 @@ async function onLogin() {
   margin-bottom: 20px;
   letter-spacing: 2px;
 }
+
+/* 安全提示横幅 */
+.login__security-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  background: #E8F4F8;
+  border-radius: 8px;
+  border-left: 3px solid #5B7B7A;
+  font-size: 13px;
+  color: #5B7B7A;
+}
+.login__security-notice.warning {
+  background: #FFF3E0;
+  border-left-color: #FF9800;
+  color: #E65100;
+}
+
 .login__options {
   padding: 12px 16px 0;
 }
@@ -324,6 +479,7 @@ async function onLogin() {
 .login__link {
   color: #5B7B7A;
   font-size: 12px;
+  cursor: pointer;
 }
 .login__btn-wrap {
   padding: 20px 16px 0;
@@ -360,12 +516,32 @@ async function onLogin() {
   font-size: 12px;
   font-weight: 600;
   color: #7A6F62;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
-.login__test-info {
+.login__test-item {
   font-size: 11px;
   color: #9B8E7E;
-  line-height: 1.6;
+  line-height: 1.8;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.login__test-item:hover {
+  color: #5B7B7A;
+}
+.login__test-item strong {
+  color: #7A6F62;
+  font-weight: 600;
+}
+
+/* 安全信息 */
+.login__security-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #B8AEA2;
 }
 
 /* 底部装饰 */

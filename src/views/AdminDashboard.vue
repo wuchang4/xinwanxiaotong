@@ -526,8 +526,49 @@ const testLoading = ref(false)
 
 async function loadRelayStats() {
   try {
-    relayStats.value = aiRelayAPI.getRelayStats()
-  } catch (e) {}
+    const stats = await aiRelayAPI.getRelayStats()
+    relayStats.value = {
+      ...stats,
+      config: stats.config || {
+        timeout: '15000ms',
+        cacheTTL: '60s',
+        rateLimit: '60/min',
+        maxRetries: 3
+      },
+      securityFeatures: stats.securityFeatures || [
+        '✅ 密钥后端托管',
+        '✅ 请求数据脱敏',
+        '✅ 频率限制保护',
+        '✅ 响应结果缓存',
+        '✅ 请求日志记录',
+        '✅ 超时自动兜底',
+      ]
+    }
+  } catch (e) {
+    console.error('加载中转统计数据失败:', e)
+    relayStats.value = {
+      totalRequests: 0,
+      successRate: '0%',
+      avgResponseTime: '0ms',
+      todayRequests: 0,
+      errorRate: '0%',
+      cacheSize: 0,
+      config: {
+        timeout: '15000ms',
+        cacheTTL: '60s',
+        rateLimit: '60/min',
+        maxRetries: 3
+      },
+      securityFeatures: [
+        '✅ 密钥后端托管',
+        '✅ 请求数据脱敏',
+        '✅ 频率限制保护',
+        '✅ 响应结果缓存',
+        '✅ 请求日志记录',
+        '✅ 超时自动兜底',
+      ]
+    }
+  }
 }
 
 async function testRelay() {
@@ -536,10 +577,9 @@ async function testRelay() {
   testResult.value = ''
   try {
     const result = await aiRelayAPI.relayRequest({
-      provider: 'openai',
-      endpoint: 'chat',
-      payload: { messages: [{ role: 'user', content: testMessage.value }] }
-    })
+      type: 'chat',
+      messages: [{ role: 'user', content: testMessage.value }]
+    }, 'test-token')
     testResult.value = JSON.stringify(result, null, 2)
   } catch (e) {
     testResult.value = `错误: ${e.message}`
@@ -548,10 +588,15 @@ async function testRelay() {
   }
 }
 
-function clearCache() {
-  aiRelayAPI.clearCache()
-  showToast('缓存已清除')
-  loadRelayStats()
+async function clearCache() {
+  try {
+    await aiRelayAPI.clearCache()
+    showToast('缓存已清除')
+    loadRelayStats()
+  } catch (e) {
+    console.error('清除缓存失败:', e)
+    showToast('清除缓存失败')
+  }
 }
 
 function showRelayDoc() {
